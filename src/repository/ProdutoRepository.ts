@@ -2,9 +2,9 @@ import { Produto } from "../model/Produto";
 
 export interface ProdutoRepository {
     procurarPorNome(nome: string): void;
-    listarProdutos(): void;
-    atualizarProduto(produto: Produto): void;
+    listar(): void;
+    atualizar(produto: Produto): void;
     
-    criarProduto(produto: Produto): void;
-    deletarProduto(nome: string): void;
+    criar(produto: Produto): void;
+    deletar(nome: string): void;
 }

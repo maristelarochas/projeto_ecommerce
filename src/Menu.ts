@@ -1,8 +1,15 @@
 import readlineSync = require('readline-sync');
+import { Produto } from './model/Produto';
+import { PrivateKeyInput } from 'crypto';
+import { ProdutoController } from './controller/ProdutoController';
+import { ProdutoFisico } from './model/ProdutoFisico';
+import { ProdutoDigital } from './model/ProdutoDigital';
 
 export function main() {
-
-    let opcao: number;
+    let produtos: ProdutoController = new ProdutoController();
+    let nome: string;
+    let opcao: number, preco: number, tipo: number, peso: number, tamanhoDoArquivo: number;
+    const tiposProdutos = ['Produto Fisico', 'Produto Digital'];
 
     while (true) {
         console.log('******************************************');
@@ -26,22 +33,91 @@ export function main() {
         switch (opcao) {
             case 1:
                 console.log('\nRegistrar novo produto');
+
+                console.log('\nDigite o nome do produto: ');
+                nome = readlineSync.question("");
+                console.log('\nDigite o preco do produto (formato xx.xx) R$: ');
+                preco = readlineSync.questionFloat("");
+                console.log('\nO produto eh fisico (1) ou digital (2)? ');
+                tipo = readlineSync.keyInSelect(tiposProdutos, "", { cancel: false }) + 1;
+
+                switch (tipo) {
+                    case 1:
+                        console.log("\nDigite o peso do produto em kg (formato xx.xx): ");
+                        peso = readlineSync.questionFloat("");
+                        produtos.criar(new ProdutoFisico(produtos.gerarId(), nome, preco, tipo, peso));
+                        break;
+                    case 2:
+                        console.log("\nDigite o tamanho do arquivo em mb (formato xx.xx): ");
+                        tamanhoDoArquivo = readlineSync.questionFloat("");
+                        produtos.criar(new ProdutoDigital(produtos.gerarId(), nome, preco, tipo, tamanhoDoArquivo));
+                        break;
+                }
+
                 keypress();
                 break;
             case 2:
                 console.log('\nListar todos os produtos');
+
+                produtos.listar();
+
                 keypress();
                 break;
             case 3:
                 console.log('\nBuscar por produto');
+                console.log('\nDigite o nome do produto: ')
+                nome = readlineSync.question("");
+                produtos.procurarPorNome(nome);
+
                 keypress();
                 break;
             case 4:
                 console.log('\nEditar produto');
+
+                console.log("\nDigite o nome do produto: ");
+                nome = readlineSync.question("");
+
+                let produto = produtos.buscarNoArray(nome);
+
+                if (produto != null) {
+                    console.log("\nDigite o novo nome do produto: ");
+                    nome = readlineSync.question("");
+                    console.log('\nDigite o novo preco do produto (formato xx.xx) R$: ');
+                    preco = readlineSync.questionFloat("");
+                    console.log('\nO produto eh fisico (1) ou digital (2)? ');
+                    tipo = readlineSync.keyInSelect(tiposProdutos, "", { cancel: false }) + 1;
+
+                    switch (tipo) {
+                        case 1:
+                            console.log("\nDigite o peso do produto em kg (formato xx.xx): ");
+                            peso = readlineSync.questionFloat("");
+                            produtos.atualizar(new ProdutoFisico(produtos.gerarId(), nome, preco, tipo, peso));
+                            break;
+                        case 2:
+                            console.log("\nDigite o tamanho do arquivo em mb (formato xx.xx): ");
+                            tamanhoDoArquivo = readlineSync.questionFloat("");
+                            produtos.atualizar(new ProdutoDigital(produtos.gerarId(), nome, preco, tipo, tamanhoDoArquivo));
+                            break;
+                    }
+                } else {
+                    console.log(`O produto ${nome} não foi encontrado!`);
+                }
+
                 keypress();
                 break;
             case 5:
                 console.log('\nApagar produto');
+
+                console.log("\nDigite o nome do produto: ");
+                nome = readlineSync.question("");
+
+                let opcao: string | boolean = false;
+                opcao = readlineSync.keyInYN(`\nDeseja realmente seguir com a exclusao de ${nome} do sistema?`);
+
+                if (opcao === true) {
+                    produtos.deletar(nome);
+                }
+                
                 keypress();
                 break;
             case 0:
@@ -65,7 +141,7 @@ export function sobre(): void {
 }
 
 export function keypress(): void {
-    console.log('\nPressione entre para continuar ');
+    console.log('\nPressione enter para continuar ');
     readlineSync.prompt();
 }
 

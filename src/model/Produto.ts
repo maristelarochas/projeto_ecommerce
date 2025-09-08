@@ -2,11 +2,13 @@ export abstract class Produto {
     private _id: number;
     private _nome: string;
     private _preco: number;
+    private _tipo: number;
 
-    constructor(id: number, nome: string, preco: number) {
+    constructor(id: number, nome: string, preco: number, tipo: number) {
         this._id = id;
         this._nome = nome;
         this._preco = preco;
+        this._tipo = tipo;
     }
 
     public get id() {
@@ -33,11 +35,24 @@ export abstract class Produto {
         this._preco = preco;
     }
 
-    public criarProduto(nome: string, preco: number): void {
+    public visualizar(): void {
+        let tipo: string = "";
 
-    }
+        switch (this._tipo) {
+            case 1:
+                tipo = "Produto Fisico";
+                break;
+            case 2:
+                tipo = "Produto Digital";
+                break;
+        }
 
-    public deletarProduto(nome: string): void {
-
+        console.log("\n\n*****************************************************");
+        console.log("Dados do Produto:");
+        console.log("*****************************************************");
+        console.log("Nome: " + this._nome);
+        console.log("Preco: R$ " + this._preco);
+        console.log("Tipo: " + tipo);
+        
     }
 }
