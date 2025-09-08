@@ -19,7 +19,7 @@ export class ProdutoController implements ProdutoRepository {
             if (produto.nome.toLowerCase() === nome.toLowerCase())
                 return produto;
         }
-        return null;
+        throw new Error(`Produto ${nome} não encontrado!`);
     }
 
     public gerarId(): number {

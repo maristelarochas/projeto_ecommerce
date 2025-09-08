@@ -1,6 +1,4 @@
 import readlineSync = require('readline-sync');
-import { Produto } from './model/Produto';
-import { PrivateKeyInput } from 'crypto';
 import { ProdutoController } from './controller/ProdutoController';
 import { ProdutoFisico } from './model/ProdutoFisico';
 import { ProdutoDigital } from './model/ProdutoDigital';
@@ -67,7 +65,12 @@ export function main() {
                 console.log('\nBuscar por produto');
                 console.log('\nDigite o nome do produto: ')
                 nome = readlineSync.question("");
-                produtos.procurarPorNome(nome);
+
+                try {
+                    produtos.procurarPorNome(nome);
+                } catch (error: any) {
+                    console.log(error.message);
+                }
 
                 keypress();
                 break;
